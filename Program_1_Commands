@@ -1,1 +1,17 @@
+Step5:  open power shell with and execute below command
+# Disable inherited permissions
+icacls.exe ".\student001.pem" /inheritance:r
 
+# Remove access for other users
+icacls.exe ".\std001ec2key.pem" /remove "NT AUTHORITY\Authenticated Users"
+
+icacls.exe ".\std001ec2key.pem" /remove "BUILTIN\Users"
+
+icacls.exe ".\std001ec2key.pem" /remove "Everyone"
+
+# Grant read permission to your Windows account
+icacls.exe ".\std001ec2key.pem" /grant:r "$($env:USERNAME):(R)"
+
+
+ssh -i "D:\CloudTraining\Program1/std001ec2key.pem
+" ubuntu@56.228.30.125
